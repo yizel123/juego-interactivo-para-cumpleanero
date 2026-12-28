@@ -1,0 +1,44 @@
+package mx.pixel.muertealasonce;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.webkit.ValueCallback;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+
+/** Muestra el juego, que va completo dentro de la app. No usa internet ni pide permisos. */
+public class MainActivity extends Activity {
+    private WebView web;
+
+    @Override protected void onCreate(Bundle estado) {
+        super.onCreate(estado);
+        web = new WebView(this);
+        web.setBackgroundColor(0xff2b1420);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
+        setContentView(web);
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override public void onWindowFocusChanged(boolean foco) {
+        super.onWindowFocusChanged(foco);
+        if (foco) web.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+    }
+
+    @Override protected void onPause() { super.onPause(); web.onPause(); web.pauseTimers(); }
+    @Override protected void onResume() { super.onResume(); web.resumeTimers(); web.onResume(); }
+
+    /** Atrás cierra la libreta o la trampa abierta; si no hay nada abierto, sale. */
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("(function(){var a=!document.getElementById('wrap').hidden||!document.getElementById('zoom').hidden;"
+            + "if(a)dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return a})()", new ValueCallback<String>() {
+                @Override public void onReceiveValue(String abierto) { if (!"true".equals(abierto)) moveTaskToBack(true); }
+            });
+    }
+}

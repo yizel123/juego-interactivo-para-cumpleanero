@@ -13,3 +13,7 @@ En `index.html`, el objeto `GIFT` al principio del script contiene el nombre, el
 ## Controles
 
 Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaciadora.
+
+## App de Android
+
+`android/construir.sh` empaqueta «Muerte a las once» en un APK que funciona sin internet y sin pedir permisos. Los requisitos están al principio del script. La llave de firma y el APK no se guardan en el repositorio.
