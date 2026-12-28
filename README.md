@@ -3,6 +3,7 @@
 **Cinco pistas**: aventura retro en píxeles para un cumpleaños. Se recorre una casa de noche, se resuelven cinco acertijos y se abre un cofre con una sorpresa.
 
 - `index.html`: el juego completo, en un solo archivo. Se abre directamente en el navegador, sin instalar nada (las fuentes vienen de Google Fonts).
+- `muerte-a-las-once/index.html`: **Muerte a las once**, juego de deducción en una mansión, con el mismo estilo. Seis sospechosos, seis armas y seis salas; hay pruebas plantadas, trampas, apagón y pasadizos. El caso se genera al azar en cada partida.
 - `descartado/torre-de-pastel.html`: primera versión, un juego de apilar pisos de pastel que no se usó.
 
 ## Personalizar
