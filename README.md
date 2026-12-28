@@ -18,9 +18,9 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 `no-sueltes-la-luz/index.html`: terror y misterio cooperativo, de 1 a 12 personas. Cinco niveles con reglas distintas, cofres con tesoros (o con dientes) y un espíritu por descubrir. Quien queda a oscuras se levanta cuando alguien del equipo se acerca.
 
-## Abajo no hay nadie
+## Rumbo al Mictlán
 
-`abajo-no-hay-nadie/index.html`: acción por cuartos al azar con ambientación mexicana, de 1 a 8 personas. Cinco pisos, del mercado al Mictlán, con enemigos y jefe propios, y 28 objetos que se combinan y cambian los disparos. Doce personajes con ventajas distintas. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: se arrastra un dedo para caminar y dispara en automático; un toque corto dispara hacia ese punto. Teclado: WASD, flechas o ratón, y espacio para los cohetes.
+`rumbo-al-mictlan/index.html`: acción mexicana por cuartos al azar, de 1 a 8 personas. Se robaron la ofrenda y hay que recuperar sus diez piezas en 20 niveles: diez mundos, del mercado al Mictlán, cada uno con su truco, sus monstruos y su jefe. Hay lotería, puesto con regateo, curandera y 28 objetos que se combinan. Al perder se puede seguir desde el último mundo. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: se arrastra un dedo para caminar y dispara en automático; un toque corto dispara hacia ese punto. Teclado: WASD, flechas o ratón, y espacio para los cohetes. `abajo-no-hay-nadie/` solo redirige aquí (era su nombre anterior).
 
 ## App de Android
 
@@ -28,6 +28,6 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 ## Jugar en línea
 
-«Muerte a las once» y «No sueltes la luz» admiten de 2 a 12 personas, y «Abajo no hay nadie» de 2 a 8, en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
+«Muerte a las once» y «No sueltes la luz» admiten de 2 a 12 personas, y «Rumbo al Mictlán» de 2 a 8, en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
 
 La página se publica con GitHub Pages desde la rama `gh-pages`, que contiene «Muerte a las once» en la raíz y los otros dos juegos en línea en sus carpetas.
