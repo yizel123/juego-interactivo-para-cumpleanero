@@ -18,12 +18,16 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 `no-sueltes-la-luz/index.html`: terror y misterio cooperativo, de 1 a 12 personas. Cinco niveles con reglas distintas, cofres con tesoros (o con dientes) y un espíritu por descubrir. Quien queda a oscuras se levanta cuando alguien del equipo se acerca.
 
+## Abajo no hay nadie
+
+`abajo-no-hay-nadie/index.html`: acción por cuartos al azar, de 1 a 8 personas. Cinco pisos con enemigos y jefe propios, y 28 objetos que se combinan y cambian los disparos. Doce personajes con ventajas distintas. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: pulgar izquierdo camina, derecho dispara. Teclado: WASD, flechas o ratón, y espacio para las bombas.
+
 ## App de Android
 
-`android/construir.sh muerte-a-las-once` y `android/construir.sh no-sueltes-la-luz` empaquetan cada juego en su propio APK. A solas funciona sin internet; el modo en línea lo necesita. Los requisitos están al principio del script. La llave de firma y el APK no se guardan en el repositorio.
+`android/construir.sh <carpeta del juego>` empaqueta cada juego en su propio APK. A solas funciona sin internet; el modo en línea lo necesita. Los requisitos están al principio del script. La llave de firma y el APK no se guardan en el repositorio.
 
 ## Jugar en línea
 
-Los dos juegos admiten de 2 a 12 personas en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
+«Muerte a las once» y «No sueltes la luz» admiten de 2 a 12 personas, y «Abajo no hay nadie» de 2 a 8, en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
 
-La página se publica con GitHub Pages desde la rama `gh-pages`, que contiene «Muerte a las once» en la raíz y «No sueltes la luz» en su carpeta.
+La página se publica con GitHub Pages desde la rama `gh-pages`, que contiene «Muerte a las once» en la raíz y los otros dos juegos en línea en sus carpetas.

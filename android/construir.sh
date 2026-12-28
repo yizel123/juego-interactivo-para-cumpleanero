@@ -1,5 +1,5 @@
 #!/bin/bash
-# Uso: android/construir.sh [muerte-a-las-once | no-sueltes-la-luz]. Crea android/build/<juego>/<juego>.apk
+# Uso: android/construir.sh [muerte-a-las-once | no-sueltes-la-luz | abajo-no-hay-nadie]. Crea android/build/<juego>/<juego>.apk
 # En Ubuntu: apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk python3
 # LLAVE: ruta del almacén de firma (se crea si no existe). Guárdala: sin ella no se puede actualizar la app instalada.
 set -euo pipefail
@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 : "${LLAVE:=$HOME/muerte-a-las-once.keystore}"; : "${CLAVE:?Define CLAVE con la contraseña de la llave}"; export CLAVE
 SDK=/usr/lib/android-sdk/platforms/android-23/android.jar
 JUEGO=${1:-muerte-a-las-once}; export JUEGO
-case $JUEGO in muerte-a-las-once) PAQ=muertealasonce;; no-sueltes-la-luz) PAQ=nosuelteslaluz;; *) echo "No conozco el juego $JUEGO"; exit 1;; esac
+case $JUEGO in muerte-a-las-once) PAQ=muertealasonce;; no-sueltes-la-luz) PAQ=nosuelteslaluz;; abajo-no-hay-nadie) PAQ=abajonohaynadie;; *) echo "No conozco el juego $JUEGO"; exit 1;; esac
 B=build/$JUEGO; rm -rf "$B"; mkdir -p "$B"/{assets,gen,clases,src}
 sed "s/muertealasonce/$PAQ/" AndroidManifest.xml > "$B/AndroidManifest.xml"
 sed "s/muertealasonce/$PAQ/" src/mx/pixel/muertealasonce/MainActivity.java > "$B/src/MainActivity.java"
