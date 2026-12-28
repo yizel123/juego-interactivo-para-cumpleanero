@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
 
     /** Atrás cierra la libreta o la trampa abierta; si no hay nada abierto, sale. */
     @Override public void onBackPressed() {
-        web.evaluateJavascript("(function(){var a=!document.getElementById('wrap').hidden||!document.getElementById('zoom').hidden;"
+        web.evaluateJavascript("(function(){var a=['wrap','zoom'].some(function(i){var e=document.getElementById(i);return e&&!e.hidden});"
             + "if(a)dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));return a})()", new ValueCallback<String>() {
                 @Override public void onReceiveValue(String abierto) { if (!"true".equals(abierto)) moveTaskToBack(true); }
             });

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app">No sueltes la luz</string>
+  <color name="fondo">#0b0610</color><color name="icono">#0b0610</color>
+  <style name="Juego" parent="@android:style/Theme.Material.NoActionBar.Fullscreen"><item name="android:windowBackground">@color/fondo</item></style>
+</resources>

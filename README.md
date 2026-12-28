@@ -14,12 +14,16 @@ En `index.html`, el objeto `GIFT` al principio del script contiene el nombre, el
 
 Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaciadora.
 
+## No sueltes la luz
+
+`no-sueltes-la-luz/index.html`: terror y misterio cooperativo, de 1 a 12 personas. Cinco niveles con reglas distintas, cofres con tesoros (o con dientes) y un espíritu por descubrir. Quien queda a oscuras se levanta cuando alguien del equipo se acerca.
+
 ## App de Android
 
-`android/construir.sh` empaqueta «Muerte a las once» en un APK. A solas funciona sin internet; el modo en línea lo necesita. Los requisitos están al principio del script. La llave de firma y el APK no se guardan en el repositorio.
+`android/construir.sh muerte-a-las-once` y `android/construir.sh no-sueltes-la-luz` empaquetan cada juego en su propio APK. A solas funciona sin internet; el modo en línea lo necesita. Los requisitos están al principio del script. La llave de firma y el APK no se guardan en el repositorio.
 
 ## Jugar en línea
 
-«Muerte a las once» admite de 2 a 12 personas en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
+Los dos juegos admiten de 2 a 12 personas en iPhone, Android o computadora. Quien crea la partida comparte un enlace o un código de 5 letras. Los navegadores se comunican por servidores MQTT públicos y gratuitos (EMQX, HiveMQ y Mosquitto), sin cuentas ni servidor propio. Los mensajes no van cifrados de extremo a extremo e incluyen la solución: es un juego para amigos, no una competencia seria.
 
-La página se publica con GitHub Pages desde la rama `gh-pages`, que contiene solo la carpeta `muerte-a-las-once`.
+La página se publica con GitHub Pages desde la rama `gh-pages`, que contiene «Muerte a las once» en la raíz y «No sueltes la luz» en su carpeta.

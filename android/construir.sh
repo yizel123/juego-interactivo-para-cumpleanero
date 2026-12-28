@@ -1,25 +1,30 @@
 #!/bin/bash
-# Crea android/build/muerte-a-las-once.apk
+# Uso: android/construir.sh [muerte-a-las-once | no-sueltes-la-luz]. Crea android/build/<juego>/<juego>.apk
 # En Ubuntu: apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java default-jdk python3
 # LLAVE: ruta del almacén de firma (se crea si no existe). Guárdala: sin ella no se puede actualizar la app instalada.
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${LLAVE:=$HOME/muerte-a-las-once.keystore}"; : "${CLAVE:?Define CLAVE con la contraseña de la llave}"; export CLAVE
 SDK=/usr/lib/android-sdk/platforms/android-23/android.jar
-rm -rf build; mkdir -p build/{assets,gen,clases}
+JUEGO=${1:-muerte-a-las-once}; export JUEGO
+case $JUEGO in muerte-a-las-once) PAQ=muertealasonce;; no-sueltes-la-luz) PAQ=nosuelteslaluz;; *) echo "No conozco el juego $JUEGO"; exit 1;; esac
+B=build/$JUEGO; rm -rf "$B"; mkdir -p "$B"/{assets,gen,clases,src}
+sed "s/muertealasonce/$PAQ/" AndroidManifest.xml > "$B/AndroidManifest.xml"
+sed "s/muertealasonce/$PAQ/" src/mx/pixel/muertealasonce/MainActivity.java > "$B/src/MainActivity.java"
 python3 - <<'P'
-import base64,re
-s=open('../muerte-a-las-once/index.html',encoding='utf-8').read()
+import base64,os,re
+j=os.environ['JUEGO']
+s=open('../'+j+'/index.html',encoding='utf-8').read()
 f=''.join("@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2')}"%(n,base64.b64encode(open('fuentes/'+a,'rb').read()).decode()) for n,a in(('Jersey 10','jersey-10.woff2'),('VT323','vt323.woff2')))
 s,n=re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis[^>]*>',lambda m:'<style>'+f+'</style>',s); assert n==1
 s=re.sub(r'<link rel="(?:apple-touch-icon|icon|manifest)"[^>]*>','',s)
-open('build/assets/index.html','w',encoding='utf-8').write(s)
+open('build/'+j+'/assets/index.html','w',encoding='utf-8').write(s)
 P
-aapt package -f -m -J build/gen -M AndroidManifest.xml -S res -A build/assets -I "$SDK" -F build/base.apk
-javac -nowarn --release 8 -cp "$SDK" -d build/clases $(find src build/gen -name '*.java')
-dalvik-exchange --dex --min-sdk-version=23 --output=build/classes.dex build/clases
-(cd build && aapt add base.apk classes.dex >/dev/null)
-zipalign -f 4 build/base.apk build/alineado.apk
-[ -f "$LLAVE" ] || keytool -genkeypair -keystore "$LLAVE" -storetype PKCS12 -storepass:env CLAVE -alias juego -keyalg RSA -keysize 2048 -validity 10950 -dname "CN=Muerte a las once"
-apksigner sign --ks "$LLAVE" --ks-key-alias juego --ks-pass env:CLAVE --min-sdk-version 23 --out build/muerte-a-las-once.apk build/alineado.apk
-apksigner verify --verbose --min-sdk-version 23 build/muerte-a-las-once.apk | head -5
+aapt package -f -m -J $B/gen -M $B/AndroidManifest.xml -S $JUEGO/res -A $B/assets -I "$SDK" -F $B/base.apk
+javac -nowarn --release 8 -cp "$SDK" -d $B/clases $(find $B/src $B/gen -name '*.java')
+dalvik-exchange --dex --min-sdk-version=23 --output=$B/classes.dex $B/clases
+(cd $B && aapt add base.apk classes.dex >/dev/null)
+zipalign -f 4 $B/base.apk $B/alineado.apk
+[ -f "$LLAVE" ] || keytool -genkeypair -keystore "$LLAVE" -storetype PKCS12 -storepass:env CLAVE -alias juego -keyalg RSA -keysize 2048 -validity 10950 -dname "CN=Juegos de pixeles"
+apksigner sign --ks "$LLAVE" --ks-key-alias juego --ks-pass env:CLAVE --min-sdk-version 23 --out $B/$JUEGO.apk $B/alineado.apk
+apksigner verify --verbose --min-sdk-version 23 $B/$JUEGO.apk | head -5
