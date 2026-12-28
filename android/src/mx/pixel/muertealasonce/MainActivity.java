@@ -3,16 +3,18 @@ package mx.pixel.muertealasonce;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.ValueCallback;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
-/** Muestra el juego, que va completo dentro de la app. No usa internet ni pide permisos. */
+/** Muestra el juego, que va completo dentro de la app. Solo usa internet en el modo en línea. */
 public class MainActivity extends Activity {
     private WebView web;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         web.setBackgroundColor(0xff2b1420);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);

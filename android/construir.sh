@@ -12,6 +12,7 @@ import base64,re
 s=open('../muerte-a-las-once/index.html',encoding='utf-8').read()
 f=''.join("@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format('woff2')}"%(n,base64.b64encode(open('fuentes/'+a,'rb').read()).decode()) for n,a in(('Jersey 10','jersey-10.woff2'),('VT323','vt323.woff2')))
 s,n=re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis[^>]*>',lambda m:'<style>'+f+'</style>',s); assert n==1
+s=re.sub(r'<link rel="(?:apple-touch-icon|icon|manifest)"[^>]*>','',s)
 open('build/assets/index.html','w',encoding='utf-8').write(s)
 P
 aapt package -f -m -J build/gen -M AndroidManifest.xml -S res -A build/assets -I "$SDK" -F build/base.apk
