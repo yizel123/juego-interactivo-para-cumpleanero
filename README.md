@@ -20,7 +20,7 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 ## Abajo no hay nadie
 
-`abajo-no-hay-nadie/index.html`: acción por cuartos al azar, de 1 a 8 personas. Cinco pisos con enemigos y jefe propios, y 28 objetos que se combinan y cambian los disparos. Doce personajes con ventajas distintas. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: pulgar izquierdo camina, derecho dispara. Teclado: WASD, flechas o ratón, y espacio para las bombas.
+`abajo-no-hay-nadie/index.html`: acción por cuartos al azar, de 1 a 8 personas. Cinco pisos con enemigos y jefe propios, y 28 objetos que se combinan y cambian los disparos. Doce personajes con ventajas distintas. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: se arrastra un dedo para caminar y dispara en automático; un toque corto dispara hacia ese punto. Teclado: WASD, flechas o ratón, y espacio para las bombas.
 
 ## App de Android
 
