@@ -19,6 +19,8 @@ f=''.join("@font-face{font-family:'%s';src:url(data:font/woff2;base64,%s) format
 s,n=re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis[^>]*>',lambda m:'<style>'+f+'</style>',s); assert n==1
 s=re.sub(r'<link rel="(?:apple-touch-icon|icon|manifest)"[^>]*>','',s)
 open('build/'+j+'/assets/index.html','w',encoding='utf-8').write(s)
+import shutil
+if os.path.exists('../'+j+'/sonidos.js'): shutil.copy('../'+j+'/sonidos.js','build/'+j+'/assets/')
 P
 aapt package -f -m -J $B/gen -M $B/AndroidManifest.xml -S $JUEGO/res -A $B/assets -I "$SDK" -F $B/base.apk
 javac -nowarn --release 8 -cp "$SDK" -d $B/clases $(find $B/src $B/gen -name '*.java')
