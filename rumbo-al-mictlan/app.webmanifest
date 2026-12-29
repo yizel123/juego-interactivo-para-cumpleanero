@@ -1,1 +1,1 @@
-{"name":"Rumbo al Mictlán","short_name":"Rumbo al Mictlán","lang":"es","start_url":"./","display":"standalone","background_color":"#0b0610","theme_color":"#0b0610","icons":[{"src":"icono.png","sizes":"192x192","type":"image/png"}]}
+{"name":"Rumbo al Mictlán","short_name":"Rumbo al Mictlán","lang":"es","start_url":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"any","background_color":"#0b0610","theme_color":"#0b0610","icons":[{"src":"icono.png","sizes":"192x192","type":"image/png"}]}
