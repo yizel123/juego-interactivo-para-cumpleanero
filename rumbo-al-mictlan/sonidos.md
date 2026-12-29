@@ -25,6 +25,6 @@
 - `Lcaballo`: [walking slow on the street](http://www.freesound.org/people/hintringer/sounds/249913/) de hintringer
 - `Lmosca`: [momoscas 1.flac](http://www.freesound.org/people/galeku/sounds/104761/) de galeku
 
-**Instrumentos** (marimba, contrabajo y trompeta): banco FluidR3 GM, en la versión de [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
+**Instrumentos** (contrabajo y trompeta): banco FluidR3 GM, en la versión de [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 
-**Voces** (sintéticas): modelo [Supertonic 3](https://github.com/supertone-oss-archive/supertonic) de Supertone Inc., en la versión de [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), licencia MIT.
+**Marimba**: notas grabadas de una marimba real, de la [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (CC0); se les agregó un zumbido parecido al «charleo» de las marimbas mexicanas.
