@@ -27,4 +27,4 @@
 
 **Instrumentos** (marimba, contrabajo y trompeta): banco FluidR3 GM, en la versión de [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/us/).
 
-**Voces** (sintéticas, acento mexicano): modelos de Piper `es_MX-ald-medium` (Unlicense) y `es_MX-claude-high` (Apache 2.0).
+**Voces** (sintéticas): modelo [Supertonic 3](https://github.com/supertone-oss-archive/supertonic) de Supertone Inc., en la versión de [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), licencia MIT.
