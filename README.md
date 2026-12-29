@@ -22,6 +22,8 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 `rumbo-al-mictlan/index.html`: acción mexicana por cuartos al azar, de 1 a 8 personas. Se robaron la ofrenda y hay que recuperar sus diez piezas en 20 niveles: diez mundos, del mercado al Mictlán, cada uno con su truco, sus monstruos y su jefe. En cada nivel hay que cumplir tres encargos distintos (arrear gallinas, armar tacos, repetir la marimba, empujar piedras, cruzar el río, esconderse, escoltar la carga, llevar la flama, guiar ánimas, descubrir al ladrón o escapar) para abrir la puerta del final, que a veces es un jefe y a veces un encargo mayor. Hay lotería, puesto con regateo, curandera y 28 objetos que se combinan. Al perder se puede seguir desde el último mundo. Quien cae se levanta cuando el equipo limpia el cuarto. Celular: se arrastra un dedo para caminar y dispara en automático; un toque corto dispara hacia ese punto. Teclado: WASD, flechas o ratón, y espacio para los cohetes. `abajo-no-hay-nadie/` solo redirige aquí (era su nombre anterior).
 
+Hay 18 personajes, cada uno con su ventaja y sus frases (del ranchero y la abuela al perro del barrio, el tamalero, la tehuana, el viejito danzante, el organillero y Doña Quesadillas). Entre los monstruos salen leyendas: el chaneque, la mano peluda, el ahuízotl, el nahual, la lechuza, la tzitzimitl, La Llorona o el Charro Negro. La primera vez se cuenta su historia y queda guardada en la Mochila.
+
 `rumbo-al-mictlan/sonidos.js` trae los sonidos: marimba, animales y ambiente grabados, y voces sintéticas con acento mexicano. Los créditos y licencias están en `rumbo-al-mictlan/sonidos.md`. Si no carga, el juego usa tonos simples.
 
 ## App de Android
