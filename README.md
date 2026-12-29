@@ -24,7 +24,7 @@ Tocar o hacer clic para caminar y mirar objetos; o flechas (WASD) y barra espaci
 
 Hay 18 personajes, cada uno con su ventaja y sus frases (del ranchero y la abuela al perro del barrio, el tamalero, la tehuana, el viejito danzante, el organillero y Doña Quesadillas). Entre los monstruos salen leyendas: el chaneque, la mano peluda, el ahuízotl, el nahual, la lechuza, la tzitzimitl, La Llorona o el Charro Negro. La primera vez se cuenta su historia y queda guardada en la Mochila.
 
-`rumbo-al-mictlan/sonidos.js` trae los sonidos: marimba, animales y ambiente grabados, y voces sintéticas (diez distintas; se pueden quitar desde la Mochila). Los créditos y licencias están en `rumbo-al-mictlan/sonidos.md`. Si no carga, el juego usa tonos simples.
+`rumbo-al-mictlan/sonidos.js` trae los sonidos grabados: marimba, animales y ambiente. Los personajes hablan con globos y un murmullo retro propio (se quita desde la Mochila). Los créditos y licencias están en `rumbo-al-mictlan/sonidos.md`. Si no carga, el juego usa tonos simples.
 
 ## App de Android
 
