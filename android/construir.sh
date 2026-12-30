@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 SDK=/usr/lib/android-sdk/platforms/android-23/android.jar
 JUEGO=${1:-muerte-a-las-once}; export JUEGO
 VER=
-case $JUEGO in muerte-a-las-once) PAQ=muertealasonce; VER=3.1;; no-sueltes-la-luz) PAQ=nosuelteslaluz;; rumbo-al-mictlan) PAQ=abajonohaynadie;; *) echo "No conozco el juego $JUEGO"; exit 1;; esac
+case $JUEGO in muerte-a-las-once) PAQ=muertealasonce; VER=3.2;; no-sueltes-la-luz) PAQ=nosuelteslaluz;; rumbo-al-mictlan) PAQ=abajonohaynadie;; *) echo "No conozco el juego $JUEGO"; exit 1;; esac
 B=build/$JUEGO; rm -rf "$B"; mkdir -p "$B"/{assets,gen,clases,src}
 sed "s/muertealasonce/$PAQ/;${VER:+s/versionName=\"[^\"]*\"/versionName=\"$VER\"/}" AndroidManifest.xml > "$B/AndroidManifest.xml"
 sed "s/muertealasonce/$PAQ/" src/mx/pixel/muertealasonce/MainActivity.java > "$B/src/MainActivity.java"
